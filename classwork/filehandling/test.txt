@@ -1,0 +1,4 @@
+Hello, World!
+Welcome to file handling in Python.
+This is the first line.
+This is the second line.

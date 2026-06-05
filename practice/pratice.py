@@ -38,3 +38,7 @@
 #     print()
 
 
+def factorial(num):
+    pass
+    
+print("hello")
