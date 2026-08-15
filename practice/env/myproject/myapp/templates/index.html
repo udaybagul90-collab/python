@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Razorpay Payment</title>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Razorpay -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+</head>
+
+<body>
+
+    <h2>Razorpay Payment Demo</h2>
+
+    <input type="number" id="amt" placeholder="Enter Amount">
+
+    <button id="rzp-button1">
+        Pay with Razorpay
+    </button>
+
+    <script>
+
+        document.getElementById("rzp-button1").onclick = function (e) {
+
+            e.preventDefault();
+
+            var amt = $("#amt").val();
+
+            if (amt == "" || amt <= 0) {
+
+                alert("Please Enter Valid Amount");
+                return;
+            }
+
+            $.get("payment", { amt: amt }, function (rt) {
+
+                var options = {
+
+                    "key": "rzp_test_TDH8ojwqk18S1G",
+
+                    "amount": rt.amount,
+
+                    "currency": "INR",
+
+                    "name": "Acme Corp",
+
+                    "description": "Test Transaction",
+
+                    "image": "https://razorpay.com/assets/razorpay-logo.svg",
+
+                    "order_id": rt.id,
+
+                    "handler": function (response) {
+
+                        alert("Payment Success");
+
+                        alert("Payment ID : " + response.razorpay_payment_id);
+
+                        alert("Order ID : " + response.razorpay_order_id);
+
+                        alert("Signature : " + response.razorpay_signature);
+
+                    },
+
+                    "prefill": {
+
+                        "name": "Demo User",
+
+                        "email": "demo@gmail.com",
+
+                        "contact": "9999999999"
+
+                    },
+
+                    "notes": {
+
+                        "address": "India"
+
+                    },
+
+                    "theme": {
+
+                        "color": "#3399cc"
+
+                    }
+
+                };
+
+                var rzp1 = new Razorpay(options);
+
+                rzp1.on("payment.failed", function (response) {
+
+                    alert("Payment Failed");
+
+                    alert(response.error.code);
+
+                    alert(response.error.description);
+
+                    alert(response.error.reason);
+
+                });
+
+                rzp1.open();
+
+            });
+
+        };
+
+    </script>
+
+</body>
+
+</html>
